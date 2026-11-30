@@ -6,8 +6,9 @@
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') !== 'true') {
         const path = 'assets/videos/' + button.dataset.film;
-        film.poster = path + '.jpg';
-        film.src = path + '.mp4' + (button.dataset.version ? '?v=' + button.dataset.version : '');
+        const version = button.dataset.version ? '?v=' + button.dataset.version : '';
+        film.poster = path + '.jpg' + version;
+        film.src = path + '.mp4' + version;
         film.setAttribute('aria-label', button.innerText.replace(/\s+/g, ' '));
         choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
       }
