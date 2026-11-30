@@ -488,3 +488,46 @@ main > section {
 main > section > .wrap {
   margin-block: auto;
 }
+
+.intentions,
+.deliverables {
+  padding-left: 1.3rem;
+  margin: 1rem 0 0;
+}
+.intentions li + li,
+.deliverables li + li {
+  margin-top: 0.45rem;
+}
+.gallery small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+.artist-selection,
+.deliverables-title,
+.budget dl {
+  margin-top: 1.25rem;
+}
+.budget .note {
+  color: #40565c;
+  font-size: 0.875rem;
+}
+.production {
+  grid-column: 1 / -1;
+  border-top: 1px solid #87aaa9;
+  padding-top: 1.5rem;
+}
+.production-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 3rem;
+  margin: 1.25rem 0;
+}
+.production-options h4 {
+  margin: 0 0 0.35rem;
+}
+@media (max-width: 620px) {
+  .production-options {
+    grid-template-columns: 1fr;
+  }
+}
