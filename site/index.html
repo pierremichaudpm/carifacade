@@ -1,449 +1,67 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr-CA">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Façade interactive — CARI St-Laurent</title>
-  <meta name="description" content="Tissage de vies — Transformer la façade du CARI en un phare d'accueil vivant sur le boulevard Décarie.">
-  <meta name="theme-color" content="#263164">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202c53">
+  <meta name="description" content="Tissage de vies, une proposition de JAXA Production pour animer les fenêtres du CARI St-Laurent sur le boulevard Décarie.">
+  <title>Tissage de vies · CARI St-Laurent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260511j">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261130h">
 </head>
 <body>
-
-  <!-- Progress / sidewalk line -->
-  <div class="sidewalk-progress">
-    <div class="sidewalk-progress__fill" id="progressFill"></div>
-    <div class="sidewalk-progress__labels" id="progressLabels"></div>
-  </div>
-
-  <!-- Logo flottant — dual layer avec crossfade -->
-  <a href="#" class="floating-logo" id="logoHome" aria-label="Retour à l'accueil">
-    <img src="assets/brand/logo-blanc.png" alt="CARI St-Laurent" class="floating-logo__white">
-    <img src="assets/brand/logo-couleur.png" alt="CARI St-Laurent" class="floating-logo__color">
-  </a>
-
-  <!-- Scroll hint -->
-  <div class="scroll-hint" id="scrollHint">
-    <span class="scroll-hint__text">Défiler pour marcher le boulevard</span>
-    <svg class="scroll-hint__arrow" width="32" height="32" viewBox="0 0 32 32" fill="none">
-      <path d="M8 16L16 24L24 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path d="M8 8L16 16L24 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
-    </svg>
-  </div>
-
-  <!-- ===== HORIZONTAL TRACK ===== -->
-  <div class="track" id="track">
-
-    <!-- 1. ACCUEIL -->
-    <section class="panel panel--hero" id="accueil" data-label="Accueil">
-      <div class="panel__inner">
-        <div class="hero-split">
-          <div class="hero-split__text">
-            <p class="hero-split__tag">Présenté par Jaxa production</p>
-            <h1 class="hero-split__title">
-              <span class="hero-split__line">Façade</span>
-              <span class="hero-split__line hero-split__line--accent">interactive</span>
-            </h1>
-            <p class="hero-split__sub">Un lieu d'accueil vivant<br>sur le boulevard Décarie</p>
-            <div class="hero-split__thread"></div>
-          </div>
-          <div class="hero-split__image">
-            <img src="assets/images/cari_facade_photo.jpg" alt="Photo de la façade du CARI St-Laurent" loading="eager">
-            <div class="hero-split__image-overlay"></div>
-          </div>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="#facade" aria-label="JAXA Production, début de la présentation"><img src="assets/brand/jaxa-logo-dark.png" width="387" height="80" alt="JAXA Production"></a>
+    <nav aria-label="Parcours de présentation"><a href="#facade">Façade</a><a href="#artistes">Artistes</a><a href="#pilote">Pilote</a><a href="#decision">La suite</a></nav>
+  </div></header>
+  <main>
+    <section id="facade" class="opening"><div class="wrap opening-grid">
+      <div class="intro"><div class="section-signature"><img src="assets/brand/logo-blanc.png" width="1920" height="1080" alt="CARI St-Laurent"></div>
+        <h1>Tissage<br><em>de vies</em></h1>
+        <p class="lead">Une galerie aux fenêtres du CARI. À l’étage, les œuvres passent doucement d’une fenêtre à l’autre. Au rez-de-chaussée, les vitrines accueillent les passants avec une œuvre ou une information du CARI.</p>
+        <p class="credit">Une proposition de JAXA Production</p>
+      </div>
+      <div class="cinema">
+        <video id="film" controls playsinline preload="metadata" aria-label="La façade, du jour à la nuit" poster="assets/videos/facade-oeuvres.jpg" src="assets/videos/facade-oeuvres.mp4"></video>
+        <div class="film-list" aria-label="Choisir un film">
+          <button type="button" data-film="facade-oeuvres" aria-pressed="true"><span>Du jour à la nuit</span>La façade</button>
+          <button type="button" data-film="passant-approche" aria-pressed="false"><span>Du jour à la nuit</span>Le passant</button>
+          <button type="button" data-film="annonce-entree" aria-pressed="false"><span>Annonce</span>Plan large</button>
         </div>
       </div>
-    </section>
-
-    <!-- 2. VISION -->
-    <section class="panel panel--vision" id="vision" data-label="Vision">
-      <div class="panel__inner">
-        <div class="vision-layout">
-          <div class="vision-layout__left">
-            <span class="section-number">01</span>
-            <h2 class="section-title">Tissage<br>de vies</h2>
-          </div>
-          <div class="vision-layout__right">
-            <p class="vision-lead">La façade devient le <strong>premier lieu d'accueil</strong> chaleureux et vivant du CARI, visible dès le boulevard Décarie.</p>
-            <div class="vision-points">
-              <div class="vision-point">
-                <div class="vision-point__marker"></div>
-                <p>Une expérience positive et mémorable pour la clientèle, les passants et les familles.</p>
-              </div>
-              <div class="vision-point">
-                <div class="vision-point__marker"></div>
-                <p>Un espace de dialogue entre les cultures, en cohérence avec la mission d'accueil du CARI.</p>
-              </div>
-              <div class="vision-point">
-                <div class="vision-point__marker"></div>
-                <p>Un espace culturel et artistique pour le quartier, qui fonctionne de jour comme de soir.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Weaving SVG motif -->
-        <svg class="weave-motif weave-motif--vision" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M100,0 Q150,100 50,200 Q-50,300 100,400 Q200,500 100,600" stroke="#6cbac7" stroke-width="1.5" fill="none" opacity="0.3"/>
-          <path d="M80,0 Q130,120 30,220 Q-70,320 80,420 Q180,520 80,600" stroke="#ffbf3f" stroke-width="1" fill="none" opacity="0.2"/>
-        </svg>
+    </div></section>
+    <section id="artistes" class="art-section"><div class="wrap"><div class="section-heading">
+      <div><div class="section-signature"><img src="assets/brand/logo-couleur.png" width="1920" height="1080" alt="CARI St-Laurent"><p class="eyebrow">L’intention artistique</p></div><h2>Des œuvres à découvrir<br>depuis la rue.</h2></div>
+      <p>Un cycliste dans la neige, un animal peint, une forêt recomposée. Les fenêtres donnent à voir les regards d’artistes issus de l’immigration qui vivent au Québec. Voici les quatre portfolios proposés.</p>
+    </div><div class="gallery">
+      <button data-open-modal="eunki"><img src="assets/images/artistes/eunki/Eunki_Kim_pic2.jpg" alt="Un cycliste traverse une rue enneigée"><span>Eunki Kim</span></button>
+      <button data-open-modal="khosro"><img src="assets/images/artistes/khosro/Khosro_Berah_Pic1.jpg" alt="Figure animale aux motifs rouges et dorés"><span>Khosro Berahmandi</span></button>
+      <button data-open-modal="marwan"><img src="assets/images/artistes/marwan/marwan_sekkat_pic2.png" alt="Composition de touches turquoise et roses"><span>Marwan Sekkat</span></button>
+      <button data-open-modal="pilar"><img src="assets/images/artistes/pilar/Pilar_Marcias_Pic4.jpg" alt="Paysage boisé fragmenté en collage"><span>Pilar Macias</span></button>
+    </div></div></section>
+    <section id="pilote" class="pilot"><div class="wrap pilot-grid">
+      <div><div class="section-signature"><img src="assets/brand/logo-couleur.png" width="1920" height="1080" alt="CARI St-Laurent"><p class="eyebrow">Le projet pilote</p></div><h2>Commencer par<br>deux ou trois fenêtres.</h2>
+        <p class="lead">Un film LED transparent sur le verre, un détecteur de mouvement et un lecteur de contenus permettent de tester l’expérience sur place.</p>
+        <p>Avec les usagers du CARI, vérifier trois choses avant d’étendre l’installation : voit-on l’œuvre depuis le boulevard, s’allume-t-elle assez tôt et la lumière du jour entre-t-elle toujours dans le bâtiment&nbsp;?</p>
+        <button class="text-link" data-open-modal="fenetres">Détails des fenêtres animées</button>
       </div>
-    </section>
-
-    <!-- 3. CONCEPT -->
-    <section class="panel panel--concept" id="concept" data-label="Concept">
-      <div class="panel__inner">
-        <span class="section-number section-number--light">02</span>
-        <h2 class="section-title section-title--light">Composantes<br>de l'installation</h2>
-        <div class="components-grid">
-          <div class="component-card" data-reveal data-open-modal="fenetres" onclick="openModal('fenetres')" style="cursor:pointer">
-            <div class="component-card__icon">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect x="10" y="15" width="60" height="50" rx="2" stroke="#6cbac7" stroke-width="2"/>
-                <rect x="18" y="22" width="20" height="16" rx="1" stroke="#ffbf3f" stroke-width="1.5"/>
-                <rect x="42" y="22" width="20" height="16" rx="1" stroke="#ffbf3f" stroke-width="1.5"/>
-                <line x1="10" y1="48" x2="70" y2="48" stroke="#6cbac7" stroke-width="1" opacity="0.5"/>
-                <circle cx="30" cy="55" r="3" fill="#ff5c39" opacity="0.6"/>
-                <circle cx="50" cy="55" r="3" fill="#6cbac7" opacity="0.6"/>
-              </svg>
-            </div>
-            <h3 class="component-card__title">Fenêtres animées</h3>
-            <p class="component-card__text">L'installation de fenêtres animées à film LED transparent sur la façade du CARI St‑Laurent permet de renforcer la visibilité, l'accueil et la communication de l'organisme, tout en préservant la qualité architecturale et lumineuse du bâtiment.</p>
-            <span class="component-card__cta">Plus de détails</span>
-          </div>
-          <div class="component-card" data-reveal data-open-modal="carillon" onclick="openModal('carillon')" style="cursor:pointer">
-            <div class="component-card__icon">
-              <svg viewBox="0 0 80 80" fill="none">
-                <line x1="40" y1="8" x2="40" y2="25" stroke="#6cbac7" stroke-width="2"/>
-                <circle cx="25" cy="35" r="6" stroke="#ffbf3f" stroke-width="1.5" fill="none"/>
-                <circle cx="40" cy="42" r="8" stroke="#ff5c39" stroke-width="1.5" fill="none"/>
-                <circle cx="55" cy="35" r="5" stroke="#6cbac7" stroke-width="1.5" fill="none"/>
-                <line x1="25" y1="41" x2="25" y2="55" stroke="#ffbf3f" stroke-width="1"/>
-                <line x1="40" y1="50" x2="40" y2="65" stroke="#ff5c39" stroke-width="1"/>
-                <line x1="55" y1="40" x2="55" y2="55" stroke="#6cbac7" stroke-width="1"/>
-                <path d="M20,70 Q40,60 60,70" stroke="#263164" stroke-width="1.5" fill="none" opacity="0.4"/>
-              </svg>
-            </div>
-            <h3 class="component-card__title">Carillon de trottoir</h3>
-            <p class="component-card__text">Cette œuvre sonore interactive installée sur le trottoir agit comme un véritable appel : elle intrigue les passants, les amène à ralentir, à s'arrêter, à regarder la façade et, potentiellement, à entrer. Le carillon rend le temps d'attente plus agréable.</p>
-            <span class="component-card__cta">Plus de détails</span>
-          </div>
-        </div>
+      <div class="budget"><h3>Repères budgétaires</h3><p>Estimations du projet d’ensemble, en dollars canadiens.</p>
+        <dl><div><dt>Matériel et équipements</dt><dd>8 300 – 19 000 $</dd></div><div><dt>Création de contenu</dt><dd>25 000 – 45 000 $</dd></div><div><dt>Installation et intégration</dt><dd>10 500 – 16 000 $</dd></div><div class="total"><dt>Somme des postes</dt><dd>43 800 – 80 000 $</dd></div></dl>
+        <p class="note">Le devis du pilote reste à établir pour les fenêtres choisies.</p>
       </div>
-    </section>
-
-    <!-- 4. VIDÉO -->
-    <section class="panel panel--video" id="video" data-label="Vidéos">
-      <div class="panel__inner">
-        <div class="video-layout">
-          <div class="video-layout__header">
-            <span class="section-number">03</span>
-            <h2 class="section-title">L'expérience<br>en mouvement</h2>
-          </div>
-          <div class="video-layout__grid">
-            <div class="video-block" data-open-modal="video-fr-jour" onclick="openModal('video-fr-jour')">
-              <img class="video-block__poster" src="assets/videos/plan-large-jour.jpg" alt="Façade — Plan large, jour">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Plan large, jour</p>
-            </div>
-            <div class="video-block" data-open-modal="video-fr-nuit" onclick="openModal('video-fr-nuit')">
-              <img class="video-block__poster" src="assets/videos/plan-large-nuit.jpg" alt="Façade — Plan large, nuit">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Plan large, nuit</p>
-            </div>
-            <div class="video-block" data-open-modal="video-cu-jour" onclick="openModal('video-cu-jour')">
-              <img class="video-block__poster" src="assets/videos/plan-rapproche-jour.jpg" alt="Façade — Plan rapproché, jour">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Plan rapproché, jour</p>
-            </div>
-            <div class="video-block" data-open-modal="video-cu-nuit" onclick="openModal('video-cu-nuit')">
-              <img class="video-block__poster" src="assets/videos/plan-rapproche-nuit.jpg" alt="Façade — Plan rapproché, nuit">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Plan rapproché, nuit</p>
-            </div>
-            <div class="video-block" data-open-modal="video-annonce-large" onclick="openModal('video-annonce-large')">
-              <img class="video-block__poster" src="assets/videos/video-5.jpg" alt="Façade — Annonce, Plan large">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Annonce, Plan large</p>
-            </div>
-            <div class="video-block" data-open-modal="video-annonce-rapproche" onclick="openModal('video-annonce-rapproche')">
-              <img class="video-block__poster" src="assets/videos/video-6.jpg" alt="Façade — Annonce, Plan rapproché">
-              <svg class="video-block__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 26,44 46,32" fill="#fff"/></svg>
-              <p class="video-block__caption">Façade — Annonce, Plan rapproché</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FENÊTRES DU QUÉBEC -->
-    <section class="panel panel--portes" id="portes" data-label="Fenêtres du Québec">
-      <div class="panel__inner">
-        <div class="portes-layout">
-          <div class="portes-layout__header">
-            <span class="section-number section-number--light">04</span>
-            <h2 class="section-title section-title--light">Fenêtres<br>du Québec</h2>
-            <p class="portes-layout__sub">Le CARI St‑Laurent a pour mission d'accueillir, d'aider et d'accompagner les personnes immigrantes dans leur intégration au Québec. Avec les Fenêtres du Québec, nous ouvrons symboliquement des fenêtres sur le pays que ces personnes découvrent et s'approprient.</p>
-          </div>
-          <div class="portes-grid">
-            <div class="porte-card" data-reveal data-open-modal="lieux" onclick="openModal('lieux')">
-              <div class="porte-card__image"><img src="assets/images/Fenetres/lieuxdevie.jpg" alt="Lieux de vie" loading="lazy"></div>
-              <div class="porte-card__info"><h3>Lieux de vie</h3></div>
-            </div>
-            <div class="porte-card" data-reveal data-open-modal="nature" onclick="openModal('nature')">
-              <div class="porte-card__image"><img src="assets/images/Fenetres/natureetsaisons.jpg" alt="La nature et les saisons" loading="lazy"></div>
-              <div class="porte-card__info"><h3>La nature et les saisons</h3></div>
-            </div>
-            <div class="porte-card" data-reveal data-open-modal="habitants" onclick="openModal('habitants')">
-              <div class="porte-card__image"><img src="assets/images/Fenetres/habitants%20et%20langues.jpg" alt="Les habitants et les langues" loading="lazy"></div>
-              <div class="porte-card__info"><h3>Les habitants et les langues</h3></div>
-            </div>
-            <div class="porte-card" data-reveal data-open-modal="services" onclick="openModal('services')">
-              <div class="porte-card__image"><img src="assets/images/Fenetres/img_info2.png" alt="Services et événements du CARI" loading="lazy"></div>
-              <div class="porte-card__info"><h3>Services et événements</h3></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ARTISTES -->
-    <section class="panel panel--artistes" id="artistes" data-label="Artistes">
-      <div class="panel__inner">
-        <div class="artistes-layout">
-          <div class="artistes-layout__header">
-            <span class="section-number">05</span>
-            <h2 class="section-title">Artistes issus<br>de l'immigration</h2>
-            <p class="artistes-layout__sub">Les contenus des fenêtres seront l'œuvre d'artistes visuels qui vivent au Québec, qui parlent le français. Des créations d'œuvres originales en résonance avec la mission du CARI St-Laurent.</p>
-          </div>
-          <div class="artistes-grid">
-
-            <div class="artist-card" data-artist="pilar" data-open-modal="pilar" onclick="openModal('pilar')">
-              <div class="artist-card__image">
-                <img src="assets/images/artistes/pilar/Pilar_Marcias_Pic1.jpg" alt="Oeuvre de Pilar Macias" loading="lazy">
-              </div>
-              <div class="artist-card__info">
-                <h3>Pilar Macias</h3>
-                <span class="artist-card__origin">Mexique</span>
-                <span class="artist-card__btn">Voir le portfolio</span>
-              </div>
-            </div>
-
-            <div class="artist-card" data-artist="eunki" data-open-modal="eunki" onclick="openModal('eunki')">
-              <div class="artist-card__image">
-                <img src="assets/images/artistes/eunki/Eunki_Kim_pic1.jpg" alt="Oeuvre de Eunki Kim" loading="lazy">
-              </div>
-              <div class="artist-card__info">
-                <h3>Eunki Kim</h3>
-                <span class="artist-card__origin">Corée du Sud</span>
-                <span class="artist-card__btn">Voir le portfolio</span>
-              </div>
-            </div>
-
-            <div class="artist-card" data-artist="marwan" data-open-modal="marwan" onclick="openModal('marwan')">
-              <div class="artist-card__image">
-                <img src="assets/images/artistes/marwan/marwan_sekkat_pic1.png" alt="Oeuvre de Marwan Sekkat" loading="lazy">
-              </div>
-              <div class="artist-card__info">
-                <h3>Marwan Sekkat</h3>
-                <span class="artist-card__origin">Maroc</span>
-                <span class="artist-card__btn">Voir le portfolio</span>
-              </div>
-            </div>
-
-            <div class="artist-card" data-artist="khosro" data-open-modal="khosro" onclick="openModal('khosro')">
-              <div class="artist-card__image">
-                <img src="assets/images/artistes/khosro/Khosro_Berah_Pic1.jpg" alt="Oeuvre de Khosro Berahmandi" loading="lazy">
-              </div>
-              <div class="artist-card__info">
-                <h3>Khosro Berahmandi</h3>
-                <span class="artist-card__origin">Iran</span>
-                <span class="artist-card__btn">Voir le portfolio</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. TECHNOLOGIE -->
-    <section class="panel panel--tech" id="tech" data-label="Technologie">
-      <div class="panel__inner">
-        <div class="tech-layout">
-          <div class="tech-layout__left">
-            <span class="section-number section-number--light">06</span>
-            <h2 class="section-title section-title--light">Simple.<br>Robuste.<br>Économe.</h2>
-          </div>
-          <div class="tech-layout__right">
-            <div class="tech-item">
-              <h3>Film LED transparent</h3>
-              <p>Un film LED transparent, découpé sur mesure à la taille des fenêtres, transforme la façade en surface d'affichage vivante tout en conservant la transparence et l'apport de lumière naturelle. Les fenêtres deviennent ainsi un support discret mais spectaculaire pour des contenus visuels évolutifs.</p>
-            </div>
-            <div class="tech-item">
-              <h3>Serveurs Raspberry Pi</h3>
-              <p>Des micro‑serveurs Raspberry Pi, fiables, économiques et faciles à remplacer, pilotent les contenus de chaque fenêtre. Ils permettent de changer les visuels à volonté (saisons, événements, campagnes) sans modifier l'infrastructure physique.</p>
-            </div>
-            <div class="tech-item">
-              <h3>Détecteur de mouvements</h3>
-              <p>De petits détecteurs de mouvement, installés de façon compacte sur la façade, déclenchent l'animation des fenêtres au passage des personnes. Chaque trajectoire sur le trottoir génère ainsi une réponse visuelle, créant un contact direct entre le bâtiment et les passants.</p>
-            </div>
-            <div class="tech-item">
-              <h3>Carillon extérieur</h3>
-              <p>Un carillon artistique, fabriqué en matériaux durables et résistants aux intempéries, complète le dispositif lumineux. Solide et ancré, il est conçu pour supporter l'usage public et les aléas du milieu urbain, tout en offrant une présence sonore douce.</p>
-            </div>
-            <div class="tech-divider"></div>
-            <div class="tech-evolution">
-              <h3>Infrastructure pérenne</h3>
-              <p>L'ensemble repose sur une technologie légère, économe en énergie et pensée pour durer. Elle demande peu d'entretien, se met à jour facilement et constitue une base solide pour faire évoluer, année après année, l'identité lumineuse et sonore du lieu.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. PHASES & BUDGET -->
-    <section class="panel panel--budget" id="budget" data-label="Budget">
-      <div class="panel__inner">
-        <div class="budget-layout">
-          <div class="budget-layout__header">
-            <span class="section-number">07</span>
-            <h2 class="section-title">Phases<br>&amp; budget</h2>
-          </div>
-          <div class="budget-content">
-            <div class="phases-timeline">
-              <div class="phase-block phase-block--active">
-                <div class="phase-block__label">Phase 1</div>
-                <p>2–3 fenêtres + collaboration artistique avec divers artistes — tests et ajustements.</p>
-              </div>
-              <div class="phase-block">
-                <div class="phase-block__label">Phase 2</div>
-                <p>Compléter avec d'autres fenêtres + création de l'œuvre sonore Carillon et enrichir les contenus visuels.</p>
-              </div>
-              <div class="phase-block">
-                <div class="phase-block__label">Années suivantes</div>
-                <p>Renouvellement régulier, nouveaux artistes, intégration à d'autres projets numériques du CARI St-Laurent.</p>
-              </div>
-            </div>
-            <div class="budget-table">
-              <h3>Budget indicatif</h3>
-              <div class="budget-row">
-                <span class="budget-row__label">Matériel &amp; équipements</span>
-                <span class="budget-row__range">8 300 $ – 19 000 $</span>
-              </div>
-              <div class="budget-row">
-                <span class="budget-row__label">Création de contenu</span>
-                <span class="budget-row__range">25 000 $ – 45 000 $</span>
-              </div>
-              <div class="budget-row">
-                <span class="budget-row__label">Installation &amp; intégration</span>
-                <span class="budget-row__range">10 500 $ – 16 000 $</span>
-              </div>
-              <div class="budget-row budget-row--total">
-                <span class="budget-row__label">Total</span>
-                <span class="budget-row__range">45 000 $ – 70 000 $ CAD</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. FINANCEMENT & RETOMBÉES -->
-    <section class="panel panel--funding" id="financement" data-label="Financement">
-      <div class="panel__inner">
-        <div class="funding-layout">
-          <div class="funding-col">
-            <span class="section-number section-number--light">08</span>
-            <h2 class="section-title section-title--light">Financement<br>&amp; retombées</h2>
-            <div class="funding-sources">
-              <h3>Sources possibles</h3>
-              <div class="funding-tag-group">
-                <span class="funding-tag">SODEC</span>
-                <span class="funding-tag">CALQ</span>
-                <span class="funding-tag">Min. Immigration</span>
-                <span class="funding-tag">Patrimoine canadien</span>
-                <span class="funding-tag">IRCC</span>
-                <span class="funding-tag">Ville de Montréal</span>
-                <span class="funding-tag">MAI Montréal</span>
-              </div>
-            </div>
-          </div>
-          <div class="funding-col">
-            <div class="retombees">
-              <h3>Retombées attendues</h3>
-              <div class="retombee-item">
-                <span class="retombee-item__number">+</span>
-                <div>
-                  <strong>Achalandage</strong>
-                  <p>Augmentation du temps passé près de la façade et des zones extérieures.</p>
-                </div>
-              </div>
-              <div class="retombee-item">
-                <span class="retombee-item__number">+</span>
-                <div>
-                  <strong>Engagement</strong>
-                  <p>Interactions avec le carillon et les dispositifs interactifs.</p>
-                </div>
-              </div>
-              <div class="retombee-item">
-                <span class="retombee-item__number">+</span>
-                <div>
-                  <strong>Visibilité</strong>
-                  <p>Notoriété accrue dans le quartier et les médias locaux.</p>
-                </div>
-              </div>
-              <div class="retombee-item">
-                <span class="retombee-item__number">#</span>
-                <div>
-                  <strong>Partage</strong>
-                  <p>Photos et vidéos sur les réseaux sociaux — #CARIStLaurent</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. PROCHAINES ÉTAPES -->
-    <section class="panel panel--next" id="etapes" data-label="Prochaines étapes">
-      <div class="panel__inner">
-        <div class="next-layout">
-          <span class="section-number">09</span>
-          <h2 class="section-title">Prochaines<br>étapes</h2>
-          <ol class="next-steps">
-            <li data-reveal>Valider le principe et choisir la direction artistique.</li>
-            <li data-reveal>Travailler avec les architectes sur une présentation 3D et le parcours des câbles.</li>
-            <li data-reveal>Consulter les usagers (focus groups, ateliers) pour orienter les contenus.</li>
-            <li data-reveal>Sélectionner les artistes en collaboration avec le CARI et le MAI.</li>
-            <li data-reveal>Finaliser les devis techniques.</li>
-          </ol>
-          <div class="next-cta">
-            <p class="next-cta__text">JAXA Production accompagnera le CARI dans la conception,<br>la production numérique et la mise en oeuvre.</p>
-            <div class="next-cta__logos">
-              <img src="assets/brand/logo-couleur.png" alt="CARI St-Laurent" width="700">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </div><!-- /track -->
-
-  <!-- ===== MODALES ARTISTES ===== -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal">
-      <button class="modal__close" id="modalClose" aria-label="Fermer">&times;</button>
-      <div class="modal__content" id="modalContent"></div>
-    </div>
-  </div>
-
-  <!-- Weaving thread canvas -->
-  <canvas id="weaveCanvas" class="weave-canvas" aria-hidden="true"></canvas>
-
-  <script src="js/app.js?v=20260511j"></script>
-</body>
-</html>
+    </div></section>
+    <section id="decision" class="decision"><div class="wrap decision-grid">
+      <div><div class="section-signature"><img src="assets/brand/logo-blanc.png" width="1920" height="1080" alt="CARI St-Laurent"><p class="eyebrow">Pour la suite</p></div><h2>Un regard depuis le trottoir.</h2>
+        <p class="lead">Une visite avec l’équipe du CARI permettrait de voir quelles fenêtres attirent le regard, de jour comme de soir. Le choix des vitrines à essayer pourrait partir de cette observation.</p>
+        <a class="text-link" href="#facade">Revoir la façade</a>
+      </div><figure>
+        <video id="synthese" muted loop playsinline controls preload="metadata" poster="assets/videos/synthese-parcours.jpg" src="assets/videos/synthese-parcours.mp4" aria-label="Synthèse animée du projet, en boucle"></video>
+        <figcaption>De la rue jusqu’à l’entrée du CARI.</figcaption>
+      </figure>
+    </div></section>
+  </main>
+  <dialog id="modal" aria-label="Détails du projet"><button id="modalClose" aria-label="Fermer" autofocus>×</button><div id="modalContent"></div></dialog>
+  <script src="js/app.js?v=20261130g"></script>
+</body></html>
